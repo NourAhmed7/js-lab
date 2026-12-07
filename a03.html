@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 3: Render a list efficiently</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 3: Render a list efficiently</h2>
+
+  <ul id="list"></ul>
+
+  <script>
+    const names = ['Ada', 'Linus', 'Grace'];
+    const list  = document.getElementById('list');
+
+    // build every li inside a fragment (not on the page yet)
+    const frag = document.createDocumentFragment();
+    names.forEach((name, i) => {
+      const li = document.createElement('li');
+      li.className = 'person';
+      li.dataset.index = i;
+      li.textContent = name;
+      frag.append(li);
+    });
+
+    // insert them all at once
+    list.append(frag);
+
+    console.log(document.querySelectorAll('.person').length);   // 3
+    console.log(list.innerHTML);
+  </script>
+</body>
+</html>

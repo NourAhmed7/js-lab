@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 4: Remove, clone and prepend</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 4: Remove, clone and prepend</h2>
+
+  <ul id="todos">
+    <li class="done">Buy milk</li>
+    <li>Write code</li>
+    <li class="done">Walk dog</li>
+  </ul>
+
+  <template id="tpl">
+    <li><span class="t"></span></li>
+  </template>
+
+  <script>
+    const todos = document.getElementById('todos');
+
+    // 1) remove every .done item
+    todos.querySelectorAll('.done').forEach(li => li.remove());
+
+    // 2) clone the template and fill it
+    const tpl  = document.getElementById('tpl');
+    const copy = tpl.content.cloneNode(true);
+    copy.querySelector('.t').textContent = 'Read book';
+
+    // 3) put it at the top
+    todos.prepend(copy);
+
+    console.log([...todos.children].map(li => li.textContent));   // ['Read book', 'Write code']
+  </script>
+</body>
+</html>

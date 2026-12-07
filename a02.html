@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 2: Text, attributes and classes</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 2: Text, attributes and classes</h2>
+
+  <a id="link" href="#">Old</a>
+  <p id="msg"></p>
+
+  <script>
+    const link = document.getElementById('link');
+    const msg  = document.getElementById('msg');
+
+    // change the link
+    link.textContent = 'Docs';
+    link.setAttribute('href', '/docs');
+    link.classList.add('external');
+    link.dataset.track = 'nav';                // data-track="nav"
+
+    // untrusted text goes in textContent, not innerHTML
+    msg.textContent = '<b>hi</b>';
+
+    console.log(link.outerHTML);
+    console.log(msg.innerHTML, msg.children.length);   // &lt;b&gt;hi&lt;/b&gt; 0
+  </script>
+</body>
+</html>

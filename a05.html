@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 5: Walking the tree</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 5: Walking the tree</h2>
+
+  <nav>
+    <ul>
+      <li><a id="here" href="#">Here</a></li>
+      <li><a href="#">Next</a></li>
+    </ul>
+  </nav>
+
+  <script>
+    const here = document.getElementById('here');
+
+    // 1) the text of the next list item
+    const myLi = here.closest('li');
+    console.log(myLi.nextElementSibling.textContent);    // Next
+
+    // 2) the tag names from #here up to (not including) body
+    const names = [];
+    let el = here;
+    while (el !== document.body) {
+      names.push(el.tagName);
+      el = el.parentElement;
+    }
+    console.log(names.join(' > '));                      // A > LI > UL > NAV
+
+    // 3) how many items the list has
+    console.log(here.closest('ul').children.length);     // 2
+  </script>
+</body>
+</html>

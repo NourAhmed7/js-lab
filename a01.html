@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 1: Finding elements</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 1: Finding elements</h2>
+
+  <ul id="menu">
+    <li class="item" data-id="1">Home</li>
+    <li class="item" data-id="2">Docs</li>
+    <li class="item active" data-id="3">Blog</li>
+  </ul>
+
+  <script>
+    // 1) how many .item elements
+    const items = document.querySelectorAll('.item');
+    console.log(items.length);                        // 3
+
+    // 2) the text of the active item
+    const active = document.querySelector('.item.active');
+    console.log(active.textContent);                  // Blog
+
+    // 3) the data-id values as numbers
+    const ids = Array.from(items, li => Number(li.dataset.id));
+    console.log(ids);                                 // [1, 2, 3]
+
+    // 4) the tag name of #menu
+    console.log(document.getElementById('menu').tagName);   // UL
+  </script>
+</body>
+</html>
