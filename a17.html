@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 17: Todo app with localStorage</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    .done { text-decoration: line-through; opacity: 0.6; }
+    #list li { cursor: pointer; margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 17: Todo app with localStorage</h2>
+
+  <form id="f">
+    <input id="t" placeholder="New todo"><button>Add</button>
+  </form>
+  <ul id="list"></ul>
+  <p id="count"></p>
+
+  <script>
+    const form  = document.getElementById('f');
+    const input = document.getElementById('t');
+    const list  = document.getElementById('list');
+    const count = document.getElementById('count');
+
+    // the data: load it, or start with an empty list
+    let todos = JSON.parse(localStorage.getItem('todos') || '[]');
+
+    // redraw the page from the data, then save it
+    function render() {
+      list.replaceChildren(...todos.map((todo, i) => {
+        const li = document.createElement('li');
+        li.dataset.i = i;
+        li.textContent = todo.text;
+        if (todo.done) li.classList.add('done');
+        return li;
+      }));
+      const left = todos.filter(todo => !todo.done).length;
+      count.textContent = `${left} left`;
+      localStorage.setItem('todos', JSON.stringify(todos));
+    }
+
+    // add with submit
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;                    // ignore blank text
+      todos.push({ text: text, done: false });
+      input.value = '';
+      render();
+    });
+
+    // toggle with ONE delegated click
+    list.addEventListener('click', e => {
+      const li = e.target.closest('li');
+      if (!li) return;
+      const todo = todos[li.dataset.i];
+      todo.done = !todo.done;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

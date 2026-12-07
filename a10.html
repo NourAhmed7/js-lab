@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 10: Validate a form</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    #err { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 10: Validate a form</h2>
+
+  <form id="f">
+    <input name="email" placeholder="Email">
+    <button>Send</button>
+  </form>
+  <p id="err"></p>
+
+  <script>
+    const form = document.getElementById('f');
+    const err  = document.getElementById('err');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();                                  // no page reload
+      const email = new FormData(form).get('email').trim();
+      const valid = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+      err.textContent = valid ? 'ok' : 'Invalid email';
+      console.log(err.textContent);
+    });
+    // "abc" gives Invalid email, "a@b.com" gives ok
+  </script>
+</body>
+</html>

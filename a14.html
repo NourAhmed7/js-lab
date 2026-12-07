@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 14: Custom event</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    #badge { background: crimson; color: white; padding: 2px 8px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 14: Custom event</h2>
+
+  <button id="add" data-sku="p1">Add to cart</button>
+  Cart: <span id="badge">0</span>
+
+  <script>
+    const add   = document.getElementById('add');
+    const badge = document.getElementById('badge');
+    const cart  = [];
+
+    // the button only announces
+    add.addEventListener('click', () => {
+      add.dispatchEvent(new CustomEvent('cart:add', {
+        bubbles: true,
+        detail: { sku: add.dataset.sku }
+      }));
+    });
+
+    // document listens and decides what to do
+    document.addEventListener('cart:add', e => {
+      cart.push(e.detail.sku);
+      badge.textContent = cart.length;
+      console.log(cart.length, cart);       // after 2 clicks: 2 ['p1', 'p1']
+    });
+  </script>
+</body>
+</html>

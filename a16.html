@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 16: Accessible tabs</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    [role="tab"] { padding: 8px 16px; border: 1px solid #999; background: #eee; cursor: pointer; }
+    [role="tab"][aria-selected="true"] { background: #1f57b5; color: white; }
+    [role="tabpanel"] { border: 1px solid #999; padding: 15px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 16: Accessible tabs</h2>
+
+  <div id="tabs" role="tablist">
+    <button role="tab" data-panel="p1" aria-selected="true">One</button>
+    <button role="tab" data-panel="p2" aria-selected="false">Two</button>
+  </div>
+  <div id="p1" role="tabpanel">First</div>
+  <div id="p2" role="tabpanel" hidden>Second</div>
+
+  <script>
+    const tabs = document.getElementById('tabs');
+    const buttons = [...tabs.querySelectorAll('[role="tab"]')];
+
+    // select one tab: update every tab and every panel
+    function select(tab) {
+      buttons.forEach(b => {
+        const on = b === tab;
+        b.setAttribute('aria-selected', on);
+        document.getElementById(b.dataset.panel).hidden = !on;
+      });
+    }
+
+    // ONE click listener on #tabs
+    tabs.addEventListener('click', e => {
+      const tab = e.target.closest('[role="tab"]');
+      if (tab) select(tab);
+    });
+
+    // ArrowRight: next tab, wrapping to the first
+    tabs.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') {
+        const i = buttons.indexOf(document.activeElement);
+        const next = buttons[(i + 1) % buttons.length];
+        select(next);
+        next.focus();
+      }
+    });
+  </script>
+</body>
+</html>

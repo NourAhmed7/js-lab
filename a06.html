@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 6: Dark mode toggle</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    body.dark { background: #1e1e1e; color: #eee; }
+    .card { border: 4px solid var(--accent, teal); padding: 20px; width: 200px; margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 6: Dark mode toggle</h2>
+
+  <div id="box" class="card">Hello</div>
+  <button id="theme">Toggle</button>
+
+  <script>
+    const box = document.getElementById('box');
+
+    function toggleTheme() {
+      const dark = document.body.classList.toggle('dark');      // true if added
+      box.style.setProperty('--accent', dark ? 'gold' : 'teal');
+      return dark;
+    }
+
+    document.getElementById('theme').addEventListener('click', () => {
+      const dark = toggleTheme();
+      console.log(dark, document.body.className, box.style.getPropertyValue('--accent'));
+    });
+    // click 1: true dark gold
+    // click 2: false "" teal
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 13: Capture and bubble</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    #outer { padding: 30px; background: #fde; }
+    #inner { padding: 30px; background: #def; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 13: Capture and bubble</h2>
+
+  <div id="outer">outer
+    <div id="inner">inner
+      <button id="btn">Click</button>
+    </div>
+  </div>
+
+  <script>
+    const outer = document.getElementById('outer');
+    const inner = document.getElementById('inner');
+    const btn   = document.getElementById('btn');
+    const log = [];
+
+    outer.addEventListener('click', () => log.push('outer-capture'), true);  // on the way down
+    outer.addEventListener('click', () => log.push('outer-bubble'));         // on the way up
+    inner.addEventListener('click', () => log.push('inner'));
+    btn.addEventListener('click',   () => log.push('btn'));
+
+    btn.click();
+    console.log(log.join(' > '));     // outer-capture > btn > inner > outer-bubble
+
+    // now stop the event at inner
+    log.length = 0;
+    inner.addEventListener('click', e => e.stopPropagation());
+    btn.click();
+    console.log(log.join(' > '));     // outer-capture > btn > inner
+  </script>
+</body>
+</html>

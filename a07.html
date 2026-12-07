@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 7: Click counter</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 7: Click counter</h2>
+
+  <button id="inc">Clicks: 0</button>
+
+  <script>
+    const btn = document.getElementById('inc');
+    let count = 0;            // outside the listener, so it keeps its value
+
+    btn.addEventListener('click', () => {
+      count++;
+      btn.textContent = `Clicks: ${count}`;
+    });
+  </script>
+</body>
+</html>

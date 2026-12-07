@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 12: Live search</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 12: Live search</h2>
+
+  <input id="q" placeholder="Search">
+  <p>Typed: <span id="n">0</span></p>
+  <ul id="names">
+    <li>Ada</li>
+    <li>Alan</li>
+    <li>Grace</li>
+    <li>Linus</li>
+  </ul>
+
+  <script>
+    const q = document.getElementById('q');
+    const n = document.getElementById('n');
+
+    q.addEventListener('input', () => {
+      const term = q.value.toLowerCase();
+      n.textContent = q.value.length;
+
+      document.querySelectorAll('#names li').forEach(li => {
+        li.hidden = !li.textContent.toLowerCase().includes(term);
+      });
+
+      const shown = [...document.querySelectorAll('#names li')]
+        .filter(li => !li.hidden)
+        .map(li => li.textContent);
+      console.log(n.textContent, shown);       // type "al": 2 ['Alan']
+    });
+  </script>
+</body>
+</html>

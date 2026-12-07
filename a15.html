@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 15: once, remove and debounce</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 15: once, remove and debounce</h2>
+
+  <button id="b">Click me 4 times</button>
+
+  <script>
+    const b = document.getElementById('b');
+
+    // 1) debounce: only the last call runs, after a pause
+    function debounce(fn, ms) {
+      let timer;
+      return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), ms);
+      };
+    }
+    const calls = [];
+    const save = debounce(text => calls.push(text), 50);
+    save('a');
+    save('ab');
+    save('abc');
+
+    // 2) runs once, then removes itself
+    let onceCount = 0;
+    b.addEventListener('click', () => onceCount++, { once: true });
+
+    // 3) removes itself after the second click (needs a named function)
+    let clicks = 0;
+    function handler() {
+      clicks++;
+      if (clicks === 2) b.removeEventListener('click', handler);
+    }
+    b.addEventListener('click', handler);
+
+    // click four times, then check after 80 ms
+    b.click(); b.click(); b.click(); b.click();
+    setTimeout(() => console.log(calls, onceCount, clicks), 80);   // ['abc'] 1 2
+  </script>
+</body>
+</html>

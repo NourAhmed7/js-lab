@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 9: Delegated todo list</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    .done { text-decoration: line-through; opacity: 0.6; }
+    li { cursor: pointer; margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 9: Delegated todo list</h2>
+
+  <ul id="todos">
+    <li>Buy milk <button class="del">x</button></li>
+    <li>Write code <button class="del">x</button></li>
+  </ul>
+
+  <script>
+    const todos = document.getElementById('todos');
+
+    // ONE listener on the list handles every item, even new ones
+    todos.addEventListener('click', e => {
+      const del = e.target.closest('.del');
+      if (del) {
+        del.closest('li').remove();          // x button: remove the item
+        console.log(todos.children.length);
+        return;
+      }
+      const li = e.target.closest('li');
+      if (li) {
+        li.classList.toggle('done');         // the item: toggle done
+        console.log(li.className);
+      }
+    });
+
+    // add a new item: it works with the same listener
+    function addTodo(text) {
+      const li  = document.createElement('li');
+      const btn = document.createElement('button');
+      li.textContent = text + ' ';
+      btn.className = 'del';
+      btn.textContent = 'x';
+      li.append(btn);
+      todos.append(li);
+    }
+
+    // try it in the Console: addTodo('Walk dog')
+  </script>
+</body>
+</html>

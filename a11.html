@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 11: Enter and Escape</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+  </style>
+</head>
+<body>
+  <h2>Assignment 11: Enter and Escape</h2>
+
+  <input id="in" placeholder="Type, then Enter">
+  <ul id="out"></ul>
+
+  <script>
+    const input = document.getElementById('in');
+    const out   = document.getElementById('out');
+
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const text = input.value.trim();
+        if (text) {                          // ignore empty text
+          const li = document.createElement('li');
+          li.textContent = text;
+          out.append(li);
+        }
+        input.value = '';
+        console.log(out.children.length, JSON.stringify(input.value));   // 1 ""
+      }
+      if (e.key === 'Escape') {
+        input.value = '';
+      }
+    });
+  </script>
+</body>
+</html>
